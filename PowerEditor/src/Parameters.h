@@ -202,6 +202,7 @@ struct CmdLineParams
 	std::wstring _localizationPath;
 	std::wstring _udlName;
 	std::wstring _pluginMessage;
+	std::wstring _macroName;
 
 	std::wstring _easterEggName;
 	unsigned char _quoteType = 0;

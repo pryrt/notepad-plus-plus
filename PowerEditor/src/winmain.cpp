@@ -384,6 +384,7 @@ const wchar_t FLAG_APPLY_UDL[] = L"-udl=";
 const wchar_t FLAG_PLUGIN_MESSAGE[] = L"-pluginMessage=";
 const wchar_t FLAG_MONITOR_FILES[] = L"-monitor";
 const wchar_t FLAG_MONITORING_MODE[] = L"-monitoringMode";
+const wchar_t FLAG_RUN_MACRO[] = L"-macro=";
 
 static void doException(Notepad_plus_Window& notepad_plus_plus, SYSTEMTIME stExc, std::wstring& strExcBuf, const UINT cExcBufReservedMinLen)
 {
@@ -850,6 +851,19 @@ int WINAPI wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE /*hPrevInstance
 			}
 		}
 		cmdLineParams._udlName = udlName;
+	}
+
+	std::wstring macroName;
+	if (getParamValFromString(FLAG_RUN_MACRO, params, macroName))
+	{
+		if (macroName.length() >= 2)
+		{
+			if (macroName.front() == '"' && macroName.back() == '"')
+			{
+				macroName = macroName.substr(1, macroName.length() - 2);
+			}
+		}
+		cmdLineParams._macroName = macroName;
 	}
 
 	if (cmdLineParams._localizationPath != L"")

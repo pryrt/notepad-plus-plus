@@ -389,6 +389,19 @@ void Notepad_plus_Window::init(HINSTANCE hInst, HWND parent, const wchar_t *cmdL
 		::SendMessage(_hSelf, WM_COMMAND, IDM_FILE_NEW, 0);
 	}
 
+	if (!cmdLineParams->_macroName.empty())
+	{
+		for (const MacroShortcut& thisMacro : nppParams.getMacroList())
+		{
+			std::string sCurrentMacroName = thisMacro.getName();
+			std::wstring wsCurrentMacroName = string2wstring(sCurrentMacroName);
+			if (wsCurrentMacroName == cmdLineParams->_macroName)
+			{
+				::SendMessage(_hSelf, WM_COMMAND, thisMacro.getID(), 0);
+			}
+		}
+	}
+
 	// Notify plugins that Notepad++ is ready
 	SCNotification scnN{};
 	scnN.nmhdr.code = NPPN_READY;
